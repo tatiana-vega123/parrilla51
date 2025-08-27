@@ -1,0 +1,85 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    color: #999595;
+    text-align: center;
+}
+
+.header {
+    background: #222;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 40px;
+}
+
+.header .logo {
+    width: 10px;
+}
+
+.header .info p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.banner img {
+    width: 100%;
+    max-height: 100px;
+    object-fit: cover;
+}
+
+.custom-navbar {
+  background-color: #7992a7; 
+}
+
+
+.hero {
+    height: 70vh;
+    background: url("../img/carne.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: rgb(4, 4, 4);
+    text-shadow: 2px 2px 5px rgb(121, 118, 118);
+    padding-top: 10%;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 40px; 
+    margin-top: 0px;
+    height: auto;
+}
+
+
+.historia {
+    padding: 20px;
+}
+
+.historia h2 {
+    color: #b8860b;
+}
+
+.historia p {
+    background: #b33a3a;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.info-box {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px;
+    padding: 10px;
+    background: #004d66;
+    color: white;
+    border-radius: 10px;
+}
+
+.info-box div {
+    width: 45%;
+}
+

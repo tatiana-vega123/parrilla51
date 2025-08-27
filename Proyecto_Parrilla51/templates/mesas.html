@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mesas Parrilla 51</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilosmesas.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/logooo.png') }}" alt="Logo">
+      <span>Parrilla 51</span>
+    </div>
+    <ul class="nav-links">
+      <li>Mesas</li>
+      <li>Registrar</li>
+      <li>Órdenes</li>
+      <li>Reservas</li>
+    </ul>
+  </nav>
+
+  <div class="zona">
+    <button class="zona-btn">Zona 1</button>
+  </div>
+
+  <div class="grid" id="mesasGrid"></div>
+
+  <script>
+    const mesasGrid = document.getElementById('mesasGrid');
+
+    for (let i = 1; i <= 21; i++) {
+      const mesa = document.createElement('div');
+      mesa.className = 'mesa';
+      mesa.textContent = i;
+      mesa.onclick = () => {
+        document.querySelectorAll('.mesa').forEach(m => m.classList.remove('seleccionada'));
+        mesa.classList.add('seleccionada');
+        alert(`Seleccionaste la Mesa ${i}`);
+      };
+      mesasGrid.appendChild(mesa);
+    }
+  </script>
+
+</body>
+</html>
