@@ -34,11 +34,12 @@
       const mesa = document.createElement('div');
       mesa.className = 'mesa';
       mesa.textContent = i;
+
       mesa.onclick = () => {
-        document.querySelectorAll('.mesa').forEach(m => m.classList.remove('seleccionada'));
-        mesa.classList.add('seleccionada');
-        alert(`Seleccionaste la Mesa ${i}`);
+        // Redirigir a la ruta de orden con el número de mesa
+        window.location.href = `/orden/${i}`;
       };
+
       mesasGrid.appendChild(mesa);
     }
   </script>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Orden Mesa {{ mesa }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='calculadora.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/logooo.png') }}" alt="Logo">
+      <span>Parrilla 51</span>
+    </div>
+    <ul class="nav-links">
+      <li onclick="window.location.href='/mesas'">Mesas</li>
+      <li>Registrar</li>
+      <li>Órdenes</li>
+      <li>Reservas</li>
+    </ul>
+  </nav>
+
+  <div class="orden-container">
+    <h2>Orden para la Mesa {{ mesa }}</h2>
+
+    <div class="orden-layout">
+      <div class="calculadora">
+        <div class="pantalla">
+          <textarea id="pantalla" readonly></textarea>
+          <p>Total: <span id="total">0</span></p>
+        </div>
+        <div class="teclado">
+          <button onclick="agregarNumero(1)">1</button>
+          <button onclick="agregarNumero(2)">2</button>
+          <button onclick="agregarNumero(3)">3</button>
+          <button onclick="agregarNumero(4)">4</button>
+          <button onclick="agregarNumero(5)">5</button>
+          <button onclick="agregarNumero(6)">6</button>
+          <button onclick="agregarNumero(7)">7</button>
+          <button onclick="agregarNumero(8)">8</button>
+          <button onclick="agregarNumero(9)">9</button>
+          <button onclick="agregarSimbolo('+')">+</button>
+          <button onclick="agregarSimbolo('-')">-</button>
+          <button onclick="agregarSimbolo('*')">x</button>
+          <button onclick="borrarPantalla()">Eliminar</button>
+          <button onclick="calcularTotal()">Total a Pagar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <script>
+    const pantalla = document.getElementById("pantalla");
+    const totalSpan = document.getElementById("total");
+    let total = 0;
+
+    function agregarNumero(numero) {
+      pantalla.value += numero;
+    }
+
+    function agregarSimbolo(simbolo) {
+      pantalla.value += ` ${simbolo} `;
+    }
+
+    function borrarPantalla() {
+      pantalla.value = "";
+      total = 0;
+      totalSpan.textContent = total;
+    }
+
+    function calcularTotal() {
+      try {
+        total = eval(pantalla.value.replace(/x/g, '*'));
+        totalSpan.textContent = total;
+      } catch {
+        alert("Operación inválida");
+      }
+    }
+  </script>
+
+</body>
+</html>

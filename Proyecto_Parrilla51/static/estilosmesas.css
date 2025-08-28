@@ -9,10 +9,11 @@ body {
 .navbar {
   display: flex;
   align-items: center;
-  background-color: #5d6f81;
+  background-color: #5C6F83; 
   padding: 10px 20px;
   color: white;
 }
+
 
 .logo {
   display: flex;
@@ -84,4 +85,25 @@ body {
 .mesa.seleccionada {
   background-color: #222;
   border-color: #ff9900;
+}
+.mesa {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 40px; 
+  border-radius: 10px;
+  font-size: 28px; 
+  font-weight: bold;
+  border: 3px solid #ffcc66;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 25px; 
+  padding: 30px;
+  max-width: 1100px; 
+  margin: 0 auto;
 }
