@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Órdenes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='ordenes.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/logooo.png') }}" alt="Logo">
+      <span>Parrilla 51</span>
+    </div>
+    <ul class="nav-links">
+      <li onclick="window.location.href='/mesas'">Mesas</li>
+      <li onclick="window.location.href='/registrar'">Registrar</li>
+      <li onclick="window.location.href='/ordenes'">Órdenes</li>
+      <li onclick="window.location.href='/reservas'">Reservas</li>
+    </ul>
+  </nav>
+
+  <div class="ordenes-container">
+    <h2>Gestión de Órdenes</h2>
+
+    <div class="ordenes-layout">
+
+      <div class="orden-col">
+        <h3>Recoger</h3>
+        <div class="cards" id="recoger">
+          {% for orden in ordenes if orden.tipo == 'recoger' %}
+            <div class="card">
+              <h4>Orden #{{ orden.id }}</h4>
+              <p><strong>Cliente:</strong> {{ orden.cliente }}</p>
+              <p><strong>Total:</strong> ${{ orden.total }}</p>
+              <span class="estado pendiente" onclick="cambiarEstado(this)">Pendiente</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="orden-col">
+        <h3>Domicilio</h3>
+        <div class="cards" id="domicilio">
+          {% for orden in ordenes if orden.tipo == 'domicilio' %}
+            <div class="card">
+              <h4>Orden #{{ orden.id }}</h4>
+              <p><strong>Cliente:</strong> {{ orden.cliente }}</p>
+              <p><strong>Dirección:</strong> {{ orden.direccion }}</p>
+              <p><strong>Total:</strong> ${{ orden.total }}</p>
+              <span class="estado pendiente" onclick="cambiarEstado(this)">Pendiente</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function cambiarEstado(el) {
+      if (el.classList.contains("pendiente")) {
+        el.classList.remove("pendiente");
+        el.classList.add("entregado");
+        el.textContent = "Entregado";
+      } else {
+        el.classList.remove("entregado");
+        el.classList.add("pendiente");
+        el.textContent = "Pendiente";
+      }
+    }
+  </script>
+
+</body>
+</html>

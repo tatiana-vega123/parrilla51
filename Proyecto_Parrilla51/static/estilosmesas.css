@@ -38,6 +38,19 @@ body {
 }
 
 
+.navbar .nav-links li {
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.navbar .nav-links li:hover {
+  color: #f1c40f;
+}
+
+.ordenes-container {
+  padding: 20px;
+}
+
 .zona {
   background-color: #4d4d4d;
   padding: 10px;

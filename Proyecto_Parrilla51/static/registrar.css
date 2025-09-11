@@ -1,0 +1,130 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #a3aba2;
+  margin: 0;
+  padding: 0;
+}
+
+
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: #5C6F83; 
+  padding: 10px 20px;
+  color: white;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin-left: 40px;
+}
+
+.nav-links li {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+.navbar .nav-links li {
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.navbar .nav-links li:hover {
+  color: #f1c40f;
+}
+
+.ordenes-container {
+  padding: 20px;
+}
+
+
+.container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-top: 30px;
+}
+
+h4 {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 8px;
+}
+
+.list-group-item {
+  border-radius: 6px;
+  margin-bottom: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.btn-success, .btn-primary {
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.btn-success:hover, .btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-warning, .btn-danger {
+  border-radius: 6px;
+  font-size: 13px;
+  padding: 4px 10px;
+}
+
+.modal-content {
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  background: #343a40;
+  color: white;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.modal-title {
+  font-weight: bold;
+}
+
+.modal-footer .btn {
+  font-weight: bold;
+}
+
+input.form-control, textarea.form-control, select.form-select {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+input.form-control:focus, textarea.form-control:focus, select.form-select:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 6px rgba(40,167,69,0.4);
+}
+
+@media (max-width: 768px) {
+  .col-6 {
+    border: none !important;
+    margin-bottom: 20px;
+  }
+}

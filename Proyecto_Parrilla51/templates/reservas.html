@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='reservas.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg" style="background-color: #5c6f82;">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center text-white fw-bold" href="#">
+      <img src="{{ url_for('static', filename='img/logooo.png') }}" alt="Logo" width="40" height="40" class="me-2">
+      Parrilla 51
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white fw-bold" href="{{ url_for('mesas') }}">Mesas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white fw-bold" href="{{ url_for('registrar') }}">Registrar</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white fw-bold" href="#">Órdenes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white fw-bold" href="#">Reservas</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container mt-4">
+  <h3>Reservas</h3>
+  <div id="listaReservas" class="row g-3"></div>
+
+  <button class="btn btn-danger mt-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+    + Agregar Reserva
+  </button>
+</div>
+
+<div class="modal fade" id="modalReserva" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nueva Reserva</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-2">
+          <label>Nombre completo</label>
+          <input type="text" class="form-control" id="nombreReserva">
+        </div>
+        <div class="mb-2">
+          <label>Número de documento</label>
+          <input type="text" class="form-control" id="documentoReserva">
+        </div>
+        <div class="mb-2">
+          <label>Celular</label>
+          <input type="text" class="form-control" id="celularReserva">
+        </div>
+        <div class="mb-2">
+          <label>Pax</label>
+          <select class="form-select" id="paxReserva">
+            <option value="1">1 persona</option>
+            <option value="2">2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+            <option value="5+">5 o más</option>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label>Fecha y hora</label>
+          <input type="datetime-local" class="form-control" id="fechaReserva">
+        </div>
+        <div class="mb-2">
+          <label>Tipo de evento</label>
+          <select class="form-select" id="eventoReserva">
+            <option>Cumpleaños</option>
+            <option>Reunión</option>
+            <option>Cena</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label>Comentarios</label>
+          <textarea class="form-control" id="comentariosReserva"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" onclick="guardarReserva()" data-bs-dismiss="modal">Enviar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let reservas = [];
+
+  function guardarReserva() {
+    const nombre = document.getElementById("nombreReserva").value.trim();
+    const documento = document.getElementById("documentoReserva").value.trim();
+    const celular = document.getElementById("celularReserva").value.trim();
+    const pax = document.getElementById("paxReserva").value;
+    const fecha = document.getElementById("fechaReserva").value;
+    const evento = document.getElementById("eventoReserva").value;
+    const comentarios = document.getElementById("comentariosReserva").value.trim();
+
+    if (nombre && documento && celular && pax && fecha && evento) {
+      reservas.push({ nombre, documento, celular, pax, fecha, evento, comentarios });
+      actualizarReservas();
+      document.getElementById("nombreReserva").value = "";
+      document.getElementById("documentoReserva").value = "";
+      document.getElementById("celularReserva").value = "";
+      document.getElementById("paxReserva").value = "1";
+      document.getElementById("fechaReserva").value = "";
+      document.getElementById("eventoReserva").value = "Cumpleaños";
+      document.getElementById("comentariosReserva").value = "";
+    }
+  }
+
+  function actualizarReservas() {
+    const lista = document.getElementById("listaReservas");
+    lista.innerHTML = "";
+    reservas.forEach((res, index) => {
+      let card = document.createElement("div");
+      card.className = "col-md-4";
+      card.innerHTML = `
+        <div class="card shadow-sm p-2">
+          <div class="card-body">
+            <h5 class="card-title">${res.nombre}</h5>
+            <p class="card-text">
+              <b>Documento:</b> ${res.documento}<br>
+              <b>Celular:</b> ${res.celular}<br>
+              <b>Pax:</b> ${res.pax}<br>
+              <b>Fecha:</b> ${res.fecha}<br>
+              <b>Evento:</b> ${res.evento}<br>
+              <b>Comentarios:</b> ${res.comentarios}
+            </p>
+            <span class="badge bg-warning text-dark">Pendiente</span>
+          </div>
+        </div>
+      `;
+      lista.appendChild(card);
+    });
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
