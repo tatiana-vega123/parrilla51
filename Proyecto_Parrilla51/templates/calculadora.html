@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Orden Mesa {{ mesa }}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='calculadora.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
 </head>
 <body>
 
@@ -15,9 +15,9 @@
     </div>
     <ul class="nav-links">
       <li onclick="window.location.href='/mesas'">Mesas</li>
-      <li>Registrar</li>
-      <li>Órdenes</li>
-      <li>Reservas</li>
+      <li onclick="window.location.href='/registrar'">Registrar</li>
+      <li onclick="window.location.href='/ordenes'">Órdenes</li>
+      <li onclick="window.location.href='/reservas'">Reservas</li>
     </ul>
   </nav>
 
